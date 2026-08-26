@@ -1,0 +1,23 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "beads",
+  "title": "Beads",
+  "description": "Your beads (bd) task list in Raycast: browse, claim, close, comment, file — straight against the bd CLI.",
+  "icon": "icon.png",
+  "author": "caffeinum",
+  "license": "MIT",
+  "categories": ["Productivity", "Developer Tools"],
+  "commands": [
+    { "name": "tasks", "title": "Beads Tasks", "subtitle": "Beads", "description": "Open work in your beads db — search, claim, close, comment.", "mode": "view" },
+    { "name": "ready", "title": "Beads Ready", "subtitle": "Beads", "description": "Tasks with no open blockers — what you could start now.", "mode": "view" },
+    { "name": "create", "title": "New Bead", "subtitle": "Beads", "description": "File a task into your beads db.", "mode": "view" }
+  ],
+  "preferences": [
+    { "name": "bdPath", "type": "textfield", "required": false, "title": "bd binary", "description": "Absolute path to the bd CLI (Raycast runs with a minimal PATH).", "default": "/opt/homebrew/bin/bd" },
+    { "name": "beadsDir", "type": "textfield", "required": false, "title": "BEADS_DIR", "description": "The .beads directory to use. Empty = bd's own resolution (repo-local, then global ~/.beads).", "default": "~/.beads" },
+    { "name": "actor", "type": "textfield", "required": false, "title": "Actor name", "description": "BEADS_ACTOR for the audit trail (who filed/closed). Empty = bd's default (git user.name).", "default": "" }
+  ],
+  "dependencies": { "@raycast/api": "1.104.23" },
+  "devDependencies": { "@types/node": "^22.13.10", "@types/react": "19.2.17", "typescript": "^5.8.2" },
+  "scripts": { "build": "ray build -e dist", "dev": "ray develop", "lint": "ray lint", "publish": "npx @raycast/api@latest publish" }
+}
